@@ -1,6 +1,6 @@
 ## Continuous Integration
 We use GitHub Actions for automating testing and release process.
-1. Any PR to master branch will trigger the [test-on-pr.yml](https://github.com/iii-companion/companion/blob/master/.github/workflows/test-on-pr.yml) workflow, which runs the [test suite](https://github.com/iii-companion/companion/tree/master/test/testsuite) as well as a short pipeline run with default parameters.
+1. Any PR to master branch will trigger the [test-on-pr.yml](https://github.com/iii-companion/companion/actions/workflows/test-on-pr.yml) workflow, which runs the [test suite](https://github.com/iii-companion/companion/tree/master/test/testsuite) as well as a short pipeline run with default parameters.
 1. When something is pushed to master (whether by PR merge or stand-alone hotfix push), the [release-on-merge.yml](https://github.com/iii-companion/companion/actions/workflows/release-on-merge.yml) workflow is triggered. This will analyse the commit message to determine whether the change constitutes a **major**, **minor** or **patch** (see [Angular's commit message guidelines](https://github.com/angular/angular/blob/main/CONTRIBUTING.md#commit)), create the appropriate tag, bump the version number in [.version](https://github.com/iii-companion/companion/blob/master/.version) with an automated commit, and finally create a draft release (for **major** or **minor** changes only). E.g. if the following commit message is detected as part of the push to v1.0.1
     > feature: this is a minor change
 

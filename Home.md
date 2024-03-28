@@ -1,1 +1,1 @@
-Welcome to the annot-nf wiki!
+Welcome to the Companion wiki!

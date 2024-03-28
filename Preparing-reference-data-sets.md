@@ -23,6 +23,7 @@ For each reference organism, the input data are needed:
 * a descriptive name of the organism
 * a short abbreviation for the organism
 * the genome sequence in a single file
+* the annotated protein sequence in a single file
 * a structural gene annotation in GFF3 format (see below for details)
 * functional GO annotation in GAF 1.0 format, on the gene level
 * a pattern matching chromosome headers, describing how to extract chromosome numbers from them
@@ -64,6 +65,8 @@ Please note that the `polypeptide` features should all have a 'product' attribut
 
 The exports from GeneDB (ftp://ftp.sanger.ac.uk/pub/project/pathogens/gff3) all follow this format so they should be usable as reference input out of the box. For flat file tables from EuPathDB ('Gene Information Tables', e.g. from http://amoebadb.org/common/downloads/Current_Release/EhistolyticaHM1IMSS/txt), we also provide a Python library and script to convert them, [EuPathTables](https://github.com/satta/eupathtables).
 
+Alternatively, we provide Python scripts to gather all required input data in the correct format for given organism(s) using the VEuPathDB web service (https://github.com/sii-companion/eupathws).
+
 ### Structure of a reference database
 A reference database is technically just a directory subtree with a predefined structure. Hence it is not a real 'database' in the strongest sense, but filesystem based. It is usually identified by the topmost directory in this subtree, in which each organism in turn has its own subdirectory. 
 For instance, for a reference directory `references` with three reference organisms `LmjF`, `LbrM` and `Tb927` you would have the following tree:
@@ -82,6 +85,9 @@ references
 ```
 You might have noticed the files `references-in.json` and `references.json`. These contain metadata about the reference species and are read by the pipeline to access the data in the reference database.
 While this structure might sound complicated, it in fact isn't. The next sections will give a short walkthrough of this process.
+
+There should also be a file `all_annotated_proteins.fasta` in the parent directory of `references`. This should consist of all annotated proteins relevant to the species contained within the `references` directory, such as a relevant OrthoDB clade (https://bioinf.uni-greifswald.de/bioinf/partitioned_odb11/), and/or all annotated proteins of the child species concatenated.
+
 
 #### Software requirements
 The following software is required to create a new reference directory:
@@ -103,6 +109,7 @@ In this directory, create a new file `references-in.json` with the following con
     "LmjF" : {
       "gff" : "../genomes/L_major.gff3",
       "genome" : "../genomes/L_major.fasta",
+      "proteins" : "../proteins/L_major_Proteins.fasta",
       "gaf" : "../genomes/L_major.gaf",
       "name" : "Leishmania major Friedlin",
       "augustus_model" : "../../data/augustus/species/leishmania_major_sampled/",
@@ -111,6 +118,7 @@ In this directory, create a new file `references-in.json` with the following con
     "LbrM" : {
       "gff" : "../genomes/L_braziliensis.gff3",
       "genome" : "../genomes/L_braziliensis.fasta",
+      "proteins" : "../proteins/L_braziliensis_Proteins.fasta",
       "gaf" : "../genomes/L_braziliensis.gaf",
       "name" : "Leishmania braziliensis",
       "augustus_model": "../../data/augustus/species/leishmania_braziliensis_sampled/",
@@ -119,6 +127,7 @@ In this directory, create a new file `references-in.json` with the following con
     "Tb927" : {
       "gff" : "../genomes/T_brucei_927.gff3",
       "genome" : "../genomes/T_brucei_927.fasta",
+      "proteins" : "../proteins/T_brucei_927_Proteins.fasta",
       "gaf" : "../genomes/T_brucei_927.gaf",
       "name" : "Trypanosoma brucei TREU927",
       "augustus_model": "../../data/augustus/species/trypanosoma_brucei_927_sampled/",

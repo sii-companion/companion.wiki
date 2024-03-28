@@ -185,3 +185,7 @@ etraining --species=my_species_code sampled.gb
 
 This will create the necessary files in the corresponding species subdirectory in the `AUGUSTUS_CONFIG_PATH` directory that can be referenced in the `references-in.json` file.
 Please note that it might improve the performance of the model if the `optimize_augustus.pl` script is run on the resulting models. Please check the training HOWTO linked above for more details on this step.
+
+
+### Reference update pipeline
+To automate the building of a reference dataset for a given VEuPathDB domain, we provide the reference update pipeline (https://github.com/sii-companion/reference-update). This will automatically go through each of the steps outlined in this guide using a Nextflow pipeline configured with a set of parameters `params_default.config`. Here the user can specify the domain (e.g. https://plasmodb.org/plasmo) to extract and format **all** references from, or gather the raw input files themselves and place them in a directory (`from_local` parameter in the config file) to allow the pipeline to construct the dataset from this selection only.

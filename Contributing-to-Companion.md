@@ -1,3 +1,10 @@
+Interaction with this repository should follow the usual guidelines such as:
+* work in personal forks
+* commit into feature branches
+* issue pull requests, merge if tests pass
+
+Please do not push to `master` directly, unless issuing a hotfix.
+
 ## Continuous Integration
 We use GitHub Actions for automating testing and release process.
 1. Any PR to master branch will trigger the [test-on-pr.yml](https://github.com/iii-companion/companion/actions/workflows/test-on-pr.yml) workflow, which runs the [test suite](https://github.com/iii-companion/companion/tree/master/test/testsuite) as well as a short pipeline run with default parameters.

@@ -13,7 +13,7 @@ _Companion_ uses pre-compiled information about the reference organisms to drive
 
 This means that for each reference organism, the pipeline requires gene structures, genome sequence, protein sequences for each coding gene, and an annotation of which sequences in the reference are chromosomes (as they could be intermingled with unassembled contigs in the input sequence file).
 
-Compiling a reference database here means collecting all reference information needed, such as sequence, annotation (structural and functional), trained gene models for AUGUSTUS and/or SNAP, as well as orthologous groups across the reference species to compare to members in the new genome. The next sections will explain what data is needed.
+Compiling a reference database here means collecting all reference information needed, such as sequence, annotation (structural and functional), trained gene models for AUGUSTUS, as well as orthologous groups across the reference species to compare to members in the new genome. The next sections will explain what data is needed.
 
 
 ### Required input files
@@ -26,7 +26,7 @@ For each reference organism, the input data are needed:
 * a structural gene annotation in GFF3 format (see below for details)
 * functional GO annotation in GAF 1.0 format, on the gene level
 * a pattern matching chromosome headers, describing how to extract chromosome numbers from them
-* AUGUSTUS and (optional) SNAP models, trained on reference genes
+* AUGUSTUS models, trained on reference genes
 
 #### Expected sequence format
 Sequences must be in FASTA format, with one-word headers without special characters such as `?<";|\{}[]+=-` etc. 
@@ -106,7 +106,6 @@ In this directory, create a new file `references-in.json` with the following con
       "gaf" : "../genomes/L_major.gaf",
       "name" : "Leishmania major Friedlin",
       "augustus_model" : "../../data/augustus/species/leishmania_major_sampled/",
-      "snap_model" : "../../data/snap/LmjF.hmm",
       "chromosome_pattern" : "LmjF.(%d+)"
     },
     "LbrM" : {
@@ -162,7 +161,7 @@ orthomcl.pl --mode 3 --blast_file b.out --gg_file all_gg.txt
 Then, move the `all_orthomcl.out` file from the created `orthomclXXXX` directory (where XXXXX is a number) to the `_all` directory. That's it!
 
 ### Training gene predictor models
-To do _de novo_ prediction with a reference genome as the template, AUGUSTUS and SNAP must be trained on reference genes.
+To do _de novo_ prediction with a reference genome as the template, AUGUSTUS must be trained on reference genes.
 
 #### AUGUSTUS
 This HOWTO follows the general training approach introduced by:
@@ -177,10 +176,3 @@ etraining --species=my_species_code sampled.gb
 
 This will create the necessary files in the corresponding species subdirectory in the `AUGUSTUS_CONFIG_PATH` directory that can be referenced in the `references-in.json` file.
 Please note that it might improve the performance of the model if the `optimize_augustus.pl` script is run on the resulting models. Please check the training HOWTO linked above for more details on this step.
-
-#### SNAP
-
-We recommend that SNAP is not used (it is disable in the configuration included in the distribution),
-as it has not provided useful results in this pipeline.
-
-
